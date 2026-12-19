@@ -1,0 +1,7 @@
+---
+description: RISE rules for every agent, kept in AGENTS.md
+alwaysApply: true
+---
+Every rule for this repo lives in AGENTS.md at the repo root, for every agent. This file only points there; add rules to AGENTS.md, not here.
+
+@AGENTS.md

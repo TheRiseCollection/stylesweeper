@@ -1,0 +1,42 @@
+{
+  "name": "stylesweeper",
+  "version": "1.0.11",
+  "description": "Find inline styles in your HTML, JSX and TSX files.",
+  "main": "index.js",
+  "bin": {
+    "sweep": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "assets/social-preview.png"
+  ],
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "cli",
+    "lint",
+    "inline-styles",
+    "css-in-js",
+    "code-quality",
+    "styles",
+    "style-sweeper",
+    "styleSweeper"
+  ],
+  "author": "Joshua Paulsen",
+  "license": "ISC",
+  "bugs": {
+    "email": "contact@therisecollection.co"
+  },
+  "homepage": "https://www.therisecollection.co/portfolio/stylesweeper",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheRiseCollection/stylesweeper.git"
+  },
+  "dependencies": {
+    "chalk": "4.1.2",
+    "commander": "^13.1.0",
+    "glob": "^14.0.8"
+  }
+}

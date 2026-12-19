@@ -1,0 +1,8 @@
+
+# Scratch fixtures from running the sweeper by hand. Real fixtures live beside
+# the tests; anything called tmp- is by definition not one.
+tmp-*/
+node_modules/
+vscode-extension/dist/
+vscode-extension/out/
+vscode-extension/.vscode-test/

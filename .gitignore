@@ -3,6 +3,3 @@
 # the tests; anything called tmp- is by definition not one.
 tmp-*/
 node_modules/
-vscode-extension/dist/
-vscode-extension/out/
-vscode-extension/.vscode-test/

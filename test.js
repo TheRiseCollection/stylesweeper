@@ -95,14 +95,26 @@ async function run() {
   assert.deepStrictEqual(mh[1].matches, ['style="a: b;\n      c: d"']);
   await assert.rejects(scanFileForInlineStyles(path.join(TEST_DIR, 'missing.html')), /ENOENT/);
 
+  // Not inline styles: another attribute that ends in "style", and code in a comment. Globs and URLs are not comments.
+  assert.strictEqual(all('<p data-style="big" borderstyle="x">'), null);
+  const commented = path.join(TEST_DIR, 'Commented.jsx');
+  await fs.writeFile(commented, [
+    '// <a style={{top: 1}} />',
+    '/* <a style={{top: 1}} /> */',
+    'const g = "src/**/*.jsx", u = "https://x.co"; const A = () => <i style={{top: 2}} />;',
+    'const B = () => <>{/* <a style={{top: 1}} />',
+    '  */}<b style="top: 3" /></>;   <!-- <p style="top: 1"> -->',
+  ].join('\n'), 'utf8');
+  assert.deepStrictEqual((await scanFileForInlineStyles(commented)).map((h) => [h.lineNumber, h.matches]), [[3, ['style={{top: 2}}']], [5, ['style="top: 3"']]]);
+
   // getTargetFiles + sweepDirectory, run inside a scratch folder: node_modules and dist are ignored,
   // .css is not a target, and the report names the file and line of each inline style.
   const scratch = path.join(TEST_DIR, 'project');
-  for (const d of ['src', 'node_modules/pkg', 'dist']) await fs.mkdir(path.join(scratch, d), { recursive: true });
+  for (const d of ['src', 'node_modules/pkg', 'dist', 'packages/a/node_modules/b', 'packages/a/dist']) await fs.mkdir(path.join(scratch, d), { recursive: true });
   await fs.writeFile(path.join(scratch, 'src/a.tsx'), 'const A = () => <i style={{top: 1}} />;\n');
   await fs.writeFile(path.join(scratch, 'src/b.css'), 'a { color: red }\n');
   await fs.writeFile(path.join(scratch, 'node_modules/pkg/x.html'), '<p style="a: b">\n');
-  await fs.writeFile(path.join(scratch, 'dist/y.html'), '<p style="a: b">\n');
+  for (const d of ['dist', 'packages/a/node_modules/b', 'packages/a/dist']) await fs.writeFile(path.join(scratch, d, 'y.html'), '<p style="a: b">\n');
   const cwd = process.cwd();
   const said = [];
   const log = console.log;
@@ -122,9 +134,14 @@ async function run() {
   assert.match(out, /Matches: style=\{\{top: 1\}\}(?!\})/);
   assert.doesNotMatch(out, /No inline styles detected/);
 
+  // The exit code: 0 by default, 1 with --fail; a clean project passes --fail (below).
+  const sweep = (...args) => require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'index.js'), 'start', ...args], { cwd: scratch }).status;
+  assert.deepStrictEqual([sweep(), sweep('--fail')], [0, 1]);
+
   // A clean project says so; an empty one says nothing was found to sweep.
   await fs.rm(path.join(scratch, 'src/a.tsx'));
   await fs.writeFile(path.join(scratch, 'src/c.html'), '<p class="x">\n');
+  assert.strictEqual(sweep('--fail'), 0);
   said.length = 0;
   process.chdir(scratch);
   try { console.log = (...a) => said.push(a.join(' ')); await sweepDirectory(); } finally { console.log = log; process.chdir(cwd); }
@@ -134,6 +151,7 @@ async function run() {
   process.chdir(scratch);
   try { console.log = (...a) => said.push(a.join(' ')); await sweepDirectory(); } finally { console.log = log; process.chdir(cwd); }
   assert.match(said.join('\n'), /No files found to sweep/);
+  assert.deepStrictEqual([sweep(), sweep('--fail')], [0, 2]);   // nothing to check is not a pass
 
   await fs.rm(TEST_DIR, { recursive: true, force: true });
   console.log('All tests passed');

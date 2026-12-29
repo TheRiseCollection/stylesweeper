@@ -1,6 +1,6 @@
 {
   "name": "stylesweeper",
-  "version": "1.0.11",
+  "version": "1.1.1",
   "description": "Find inline styles in your HTML, JSX and TSX files.",
   "main": "index.js",
   "bin": {
@@ -8,6 +8,7 @@
   },
   "files": [
     "index.js",
+    "CHANGELOG.md",
     "README.md",
     "assets/social-preview.png"
   ],

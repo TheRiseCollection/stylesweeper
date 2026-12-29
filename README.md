@@ -25,7 +25,13 @@ From the root of your project:
 sweep start
 ```
 
-This will:
+To stop a build when an inline style is found, add `--fail`: it exits with code 1, or with code 2 when there is no file to check.
+
+```bash
+sweep start --fail
+```
+
+`sweep start` will:
 
 - Scan `**/*.{html,jsx,tsx}` in the current directory
 - Ignore common build and dependency folders like `node_modules` and `dist`

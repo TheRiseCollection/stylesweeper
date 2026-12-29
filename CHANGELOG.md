@@ -2,6 +2,14 @@
 
 One heading per published version, newest first. The gate refuses a version with no entry here.
 
+## 1.1.1 (12-28-2026)
+- Fixed: `sweep start --fail` exits with code 2 when there is no file to check, as in the wrong folder. It used to pass.
+- Fixed: `node_modules` and `dist` are skipped at any depth, not only at the top.
+- Fixed: `data-style="..."` and code in comments are not reported.
+
+## 1.1.0 (12-28-2026)
+- Added: `sweep start --fail` exits with code 1 when an inline style is found or a file cannot be read, so a build can stop on it. Without the flag nothing changes.
+
 ## 1.0.11
 - JSX styles are matched to their own closing brace: `style={{top: 1}}` was reported as `style={{top: 1}` (one brace short), and a style with nested braces (`style={{a: {b: 1}}}`, `` width: `${w}px` ``) was cut at the first `}`.
 - A style that spans lines is found and reported on the line it starts. Before, each line was checked on its own, so it was missed.

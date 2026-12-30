@@ -153,6 +153,9 @@ async function run() {
   assert.match(said.join('\n'), /No files found to sweep/);
   assert.deepStrictEqual([sweep(), sweep('--fail')], [0, 2]);   // nothing to check is not a pass
 
+  const version = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'index.js'), '--version'], { encoding: 'utf8' });
+  assert.strictEqual(version.stdout.trim(), require('./package.json').version);
+
   await fs.rm(TEST_DIR, { recursive: true, force: true });
   console.log('All tests passed');
 }

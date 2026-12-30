@@ -91,6 +91,10 @@ a tool that flags lines that are not inline styles gets used exactly once.
 * **A finding is a question, not a verdict.** The output is a starting list for a
   human, not a list of things to change blindly.
 
+## VS Code extension
+
+`vscode-extension/` holds Style Sweeper for VS Code, which moves the inline styles in one JSX or TSX file into a stylesheet, asking you to name and confirm each class. It is not on the Marketplace; [its README](vscode-extension/README.md) says how to run it from source.
+
 ## License
 
 ISC © Joshua Paulsen / THE RISE COLLECTION

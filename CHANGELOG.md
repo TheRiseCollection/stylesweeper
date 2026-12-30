@@ -2,6 +2,10 @@
 
 One heading per published version, newest first. The gate refuses a version with no entry here.
 
+## 1.1.2 (12-29-2026)
+- Added: `sweep --version`.
+- Added: the LICENSE file.
+
 ## 1.1.1 (12-28-2026)
 - Fixed: `sweep start --fail` exits with code 2 when there is no file to check, as in the wrong folder. It used to pass.
 - Fixed: `node_modules` and `dist` are skipped at any depth, not only at the top.

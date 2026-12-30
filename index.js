@@ -93,6 +93,7 @@ module.exports = {
 };
 
 // Set up CLI command
+program.version(require('./package.json').version);
 program
   .command('start')
   .description('Sweep the current directory for inline styles')
